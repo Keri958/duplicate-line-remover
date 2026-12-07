@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://keri958.github.io/duplicate-line-remover/sitemap.xml
