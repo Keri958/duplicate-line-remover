@@ -1,339 +1,329 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Free Duplicate Line Remover &amp; Text List Cleaner (100% Private)</title>
-  <meta name="description" content="Remove duplicate lines, trim extra spaces, delete blank rows, and sort text or CSV lists instantly in your browser. Free, fast, and 100% private—no data is uploaded." />
-  <meta name="robots" content="index, follow" />
-
-  <!-- Structured Data for Google Search -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "Duplicate Line Remover & Text List Cleaner",
-    "applicationCategory": "UtilitiesApplication",
-    "operatingSystem": "All",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    },
-    "description": "Browser-based utility to deduplicate, trim, and sort lines of text or CSV rows locally with zero server uploads."
-  }
-  </script>
-
-  <style>
-    :root {
-      --bg: #0d1117;
-      --card: #161b22;
-      --input: #090d13;
-      --border: #30363d;
-      --text: #e6edf3;
-      --muted: #8b949e;
-      --accent: #38bdf8;
-      --accent-hover: #0ea5e9;
-      --success: #2ea043;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      padding: 18px;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
-    }
-
-    .container {
-      max-width: 820px;
-      margin: 0 auto;
-    }
-
-    header {
-      margin-bottom: 18px;
-    }
-
-    h1 {
-      font-size: 1.5rem;
-      margin: 0 0 6px;
-    }
-
-    .subtitle {
-      color: var(--muted);
-      font-size: 0.94rem;
-      margin: 0;
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px;
-      margin-bottom: 16px;
-    }
-
-    .options {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px 18px;
-      margin-bottom: 14px;
-      font-size: 0.88rem;
-    }
-
-    .options label {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-      color: var(--text);
-    }
-
-    input[type="checkbox"] {
-      accent-color: var(--accent);
-      width: 16px;
-      height: 16px;
-    }
-
-    select {
-      background: var(--input);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 5px 8px;
-      font-size: 0.85rem;
-    }
-
-    textarea {
-      width: 100%;
-      min-height: 220px;
-      background: var(--input);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.9rem;
-      resize: vertical;
-    }
-
-    textarea:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    button {
-      padding: 10px 15px;
-      border-radius: 7px;
-      border: 1px solid var(--border);
-      background: #21262d;
-      color: var(--text);
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    button.primary {
-      background: var(--accent);
-      color: #06131f;
-      border-color: var(--accent);
-    }
-
-    button.primary:hover {
-      background: var(--accent-hover);
-    }
-
-    button:hover {
-      border-color: var(--accent);
-    }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    .stat {
-      background: var(--input);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px 12px;
-    }
-
-    .stat span {
-      display: block;
-      font-size: 0.76rem;
-      color: var(--muted);
-    }
-
-    .stat strong {
-      font-size: 1.15rem;
-      color: var(--text);
-    }
-
-    .seo-content h2 {
-      font-size: 1.08rem;
-      margin: 0 0 8px;
-    }
-
-    .seo-content p, .seo-content li {
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .seo-content ul {
-      padding-left: 18px;
-      margin: 8px 0 0;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1020">
+<meta name="description" content="TextFlow is a free browser-based text cleaning workspace. Remove duplicates, clean lists, extract emails and URLs, format text and process CSV files privately on your device.">
+<title>TextFlow — Advanced Text & Data Cleaner</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#121a2b;--panel2:#182338;--line:#26344c;--text:#edf4ff;--muted:#9aabc3;--accent:#26b7e8;--accent2:#168dcc;--good:#37c98b;--bad:#ff7777;--shadow:0 18px 55px #0005}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 12% 0%,#15304a 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+a{color:inherit}
+.wrap{max-width:1180px;margin:auto;padding:22px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 0 26px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:.08em;font-size:19px}
+.logo{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#41d3f4,#168dcc);color:#061421;font-size:22px;box-shadow:0 8px 25px #20b9e844}
+.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn,.iconbtn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:11px;padding:10px 14px;font-weight:650;transition:.18s}
+.btn:hover,.iconbtn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));border:0;color:#041522}
+.btn.subtle{background:transparent}
+.btn.danger{color:#ffaaaa}
+.hero{padding:24px 0 28px;max-width:790px}
+.eyebrow{color:#65d4f5;text-transform:uppercase;font-size:11px;font-weight:800;letter-spacing:.16em}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.04;letter-spacing:-.045em;margin:12px 0}
+.hero p{color:var(--muted);font-size:17px;max-width:720px;margin:12px 0}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.pill{font-size:12px;color:#b8c9dd;border:1px solid var(--line);background:#111b2b;padding:6px 10px;border-radius:30px}
+.layout{display:grid;grid-template-columns:235px minmax(0,1fr);gap:18px;align-items:start}
+.sidebar,.panel,.stat{background:linear-gradient(180deg,#141e30,#111a29);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}
+.sidebar{padding:13px;position:sticky;top:12px}
+.side-title{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.13em;font-weight:800;padding:9px 10px}
+.toolnav{display:flex;flex-direction:column;gap:5px}
+.toolnav button{width:100%;display:flex;align-items:center;gap:10px;text-align:left;border:1px solid transparent;background:transparent;color:#c6d4e7;border-radius:10px;padding:10px}
+.toolnav button.active,.toolnav button:hover{background:#1c2c42;border-color:#29435c;color:white}
+.toolnav .ico{width:22px;text-align:center;color:#58c9ee}
+.privacy{margin-top:16px;padding:12px;border-radius:12px;background:#102a2b;border:1px solid #20504c;color:#b9e8d8;font-size:12px}
+main{min-width:0}
+.panel{padding:20px;margin-bottom:16px}
+.panel-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:15px}
+h2{font-size:19px;margin:0 0 4px}
+.sub{color:var(--muted);font-size:13px}
+label{font-size:13px;color:#c8d5e6}
+textarea,.field,select{width:100%;background:#080e19;color:var(--text);border:1px solid #2a3a52;border-radius:12px;padding:13px;outline:none}
+textarea:focus,.field:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #26b7e822}
+#editor{min-height:275px;resize:vertical;font:14px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:2}
+.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:15px 0}
+.control{display:flex;align-items:center;gap:8px;background:#0d1625;border:1px solid var(--line);border-radius:10px;padding:10px;min-height:43px}
+.control input{accent-color:var(--accent);width:16px;height:16px}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.row .field{flex:1;min-width:145px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:15px 0}
+.stat{padding:13px 15px;box-shadow:none}
+.stat span{display:block;color:var(--muted);font-size:12px}
+.stat strong{display:block;font-size:25px;letter-spacing:-.03em;margin-top:3px}
+.stat small{color:var(--muted);font-size:11px}
+.result{min-height:140px}
+.toolview{display:none}
+.toolview.active{display:block}
+.hidden{display:none!important}
+.note{font-size:12px;color:var(--muted);margin-top:10px}
+.status{font-size:13px;color:var(--good);min-height:20px;margin-top:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.outputbox{background:#0a111e;border:1px solid var(--line);border-radius:12px;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;min-height:120px;font:13px/1.6 ui-monospace,monospace}
+.footer{color:var(--muted);font-size:12px;text-align:center;padding:20px 0 8px}
+kbd{border:1px solid #41516a;border-radius:5px;padding:1px 5px;font-size:11px}
+body.light{--bg:#f2f6fb;--panel:#fff;--panel2:#edf3f9;--line:#d7e1ec;--text:#142238;--muted:#5c6d82;--shadow:0 12px 35px #1b355015;background:radial-gradient(ellipse at 12% 0%,#d9f3fc 0,transparent 40%),var(--bg);color:var(--text)}
+body.light .sidebar,body.light .panel,body.light .stat{background:#fff}
+body.light textarea,body.light .field,body.light select,body.light .outputbox{background:#f8fbff;color:#142238;border-color:#d2deeb}
+body.light .control,body.light .pill{background:#f4f8fc;color:#263950}
+body.large-text{font-size:18px}
+body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media(max-width:820px){.layout{grid-template-columns:1fr}.sidebar{position:static}.toolnav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.controls{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.wrap{padding:14px}.topbar{align-items:flex-start}.brand{font-size:16px}.hero{padding-top:10px}.panel{padding:14px}.controls{grid-template-columns:1fr}.two{grid-template-columns:1fr}.top-actions .btn{padding:8px 10px;font-size:12px}.stats{gap:7px}.stat strong{font-size:22px}}
+</style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>Duplicate Line Remover &amp; Text List Cleaner</h1>
-      <p class="subtitle">Paste any list, CSV column, or log lines below to deduplicate, trim whitespace, and sort instantly—100% inside your browser.</p>
-    </header>
-
-    <main class="card">
-      <div class="options">
-        <label><input type="checkbox" id="trimSpaces" checked /> Trim leading/trailing spaces</label>
-        <label><input type="checkbox" id="removeEmpty" checked /> Remove empty lines</label>
-        <label><input type="checkbox" id="caseSensitive" /> Case-sensitive matching</label>
-        <label>
-          Sort:
-          <select id="sortOrder">
-            <option value="none" selected>Keep original order</option>
-            <option value="asc">A → Z (Ascending)</option>
-            <option value="desc">Z → A (Descending)</option>
-          </select>
-        </label>
-      </div>
-
-      <textarea id="textBox" placeholder="Paste your lines here (one item per line)..."></textarea>
-
-      <div class="actions">
-        <button type="button" class="primary" id="cleanBtn">Clean &amp; Deduplicate</button>
-        <button type="button" id="copyBtn">Copy Result</button>
-        <button type="button" id="downloadBtn">Download .TXT</button>
-        <button type="button" id="clearBtn">Clear</button>
-      </div>
-
-      <div class="stats">
-        <div class="stat"><span>Original Lines</span><strong id="origCount">0</strong></div>
-        <div class="stat"><span>Unique Lines Kept</span><strong id="keptCount">0</strong></div>
-        <div class="stat"><span>Duplicates Removed</span><strong id="removedCount">0</strong></div>
-      </div>
-    </main>
-
-    <section class="card seo-content">
-      <h2>How This Online Duplicate Line Remover Works</h2>
-      <p>
-        This tool cleans messy text lists, email exports, keyword lists, and spreadsheet columns directly on your device using JavaScript. Because nothing is sent to a server, your data stays completely private.
-      </p>
-      <ul>
-        <li><strong>Trim Whitespace:</strong> Strips hidden spaces at the start or end of lines so <code>"apple "</code> and <code>"apple"</code> are recognized as duplicates.</li>
-        <li><strong>Case-Insensitive Option:</strong> Leave unchecked to treat <code>"Invoice-01"</code> and <code>"invoice-01"</code> as the same entry.</li>
-        <li><strong>Instant Export:</strong> Copy the cleaned list to your clipboard or download it as a plain <code>.txt</code> file in one click.</li>
-      </ul>
-    </section>
+<div class="wrap">
+<header class="topbar">
+  <div class="brand"><div class="logo" aria-hidden="true">T</div><span>TEXTFLOW</span></div>
+  <div class="top-actions">
+    <button class="btn subtle" id="fontBtn" type="button" aria-pressed="false">A+ Text</button>
+    <button class="btn subtle" id="motionBtn" type="button" aria-pressed="false">Reduce motion</button>
+    <button class="btn" id="themeBtn" type="button" aria-label="Toggle light and dark theme">☼ Theme</button>
   </div>
+</header>
+<section class="hero">
+  <div class="eyebrow">Your browser-based text workspace</div>
+  <h1>Clean your data.<br><span style="color:#48c9ef">Simplify your work.</span></h1>
+  <p>Remove duplicates, organize lists, extract useful data and format text in one simple workspace. Your text is processed locally in this browser.</p>
+  <div class="pills"><span class="pill">✓ No account required</span><span class="pill">✓ Mobile friendly</span><span class="pill">✓ Local processing</span></div>
+</section>
 
-  <script>
-    const textBox = document.getElementById("textBox");
-    const trimSpaces = document.getElementById("trimSpaces");
-    const removeEmpty = document.getElementById("removeEmpty");
-    const caseSensitive = document.getElementById("caseSensitive");
-    const sortOrder = document.getElementById("sortOrder");
+<div class="layout">
+<aside class="sidebar" aria-label="Text tools">
+  <div class="side-title">Workspace tools</div>
+  <nav class="toolnav" id="toolnav">
+    <button class="active" data-tool="clean"><span class="ico">▤</span> Duplicate remover</button>
+    <button data-tool="sort"><span class="ico">↕</span> Sort lines</button>
+    <button data-tool="format"><span class="ico">Aa</span> Text formatter</button>
+    <button data-tool="extract"><span class="ico">@</span> Extract emails & URLs</button>
+    <button data-tool="replace"><span class="ico">⌕</span> Find & replace</button>
+    <button data-tool="csv"><span class="ico">▦</span> CSV cleaner</button>
+  </nav>
+  <div class="privacy"><strong>Privacy-first processing</strong><br>Core text operations run in this page. Your input is not uploaded by this tool. Avoid pasting sensitive information on shared devices.</div>
+</aside>
 
-    const origCount = document.getElementById("origCount");
-    const keptCount = document.getElementById("keptCount");
-    const removedCount = document.getElementById("removedCount");
+<main>
+<section class="panel">
+  <div class="panel-head"><div><h2>Text workspace</h2><div class="sub">Paste text, import a file, or type directly below.</div></div><button class="btn subtle" id="clearBtn" type="button">Clear</button></div>
+  <label for="editor">Your input</label>
+  <textarea id="editor" spellcheck="false" placeholder="Paste your lines, email list, URLs, CSV data or any text here..."></textarea>
+  <div class="row" style="margin-top:10px">
+    <label class="btn" for="fileInput">↑ Import TXT / CSV</label><input id="fileInput" type="file" accept=".txt,.csv,.tsv,text/plain,text/csv" class="hidden">
+    <span class="sub" id="fileName">No file selected</span>
+  </div>
+  <div class="stats" aria-live="polite">
+    <div class="stat"><span>Lines</span><strong id="lineCount">0</strong><small>Input lines</small></div>
+    <div class="stat"><span>Words</span><strong id="wordCount">0</strong><small>Whitespace-separated</small></div>
+    <div class="stat"><span>Characters</span><strong id="charCount">0</strong><small>Including spaces</small></div>
+    <div class="stat"><span>Unique lines</span><strong id="uniqueCount">0</strong><small>Exact, trimmed lines</small></div>
+  </div>
+  <div class="row">
+    <button class="btn" id="undoBtn" type="button" disabled>↶ Undo</button>
+    <button class="btn" id="redoBtn" type="button" disabled>↷ Redo</button>
+    <button class="btn subtle" id="selectAllBtn" type="button">Select input</button>
+  </div>
+  <div class="note">Tip: use <kbd>Ctrl</kbd> + <kbd>Z</kbd> to undo edits in the text field. Tool actions also have Undo/Redo.</div>
+</section>
 
-    function cleanText() {
-      const raw = textBox.value;
-      if (!raw) {
-        origCount.textContent = "0";
-        keptCount.textContent = "0";
-        removedCount.textContent = "0";
-        return;
-      }
+<section class="panel toolview active" id="view-clean">
+  <div class="panel-head"><div><h2>Duplicate line remover</h2><div class="sub">Keep the first occurrence and remove repeated lines.</div></div></div>
+  <div class="controls">
+    <label class="control"><input type="checkbox" id="trim" checked> Trim spaces</label>
+    <label class="control"><input type="checkbox" id="empty" checked> Remove blank lines</label>
+    <label class="control"><input type="checkbox" id="caseSensitive"> Case-sensitive</label>
+    <label class="control"><input type="checkbox" id="collapse"> Collapse internal spaces</label>
+    <label class="control"><input type="checkbox" id="unicode"> Normalize Unicode</label>
+    <label class="control"><input type="checkbox" id="keepLast"> Keep last occurrence</label>
+  </div>
+  <div class="row"><label for="dedupeMode">Compare lines by</label><select id="dedupeMode" style="max-width:250px"><option value="line">Whole line</option><option value="word">Individual words</option></select></div>
+  <div class="actions"><button class="btn primary" id="cleanBtn" type="button">Clean & deduplicate</button><button class="btn" id="copyBtn" type="button">Copy result</button><button class="btn" id="downloadBtn" type="button">Download TXT</button></div>
+  <div class="stats">
+    <div class="stat"><span>Original lines</span><strong id="originalStat">0</strong></div>
+    <div class="stat"><span>Unique kept</span><strong id="keptStat">0</strong></div>
+    <div class="stat"><span>Duplicates removed</span><strong id="removedStat">0</strong></div>
+    <div class="stat"><span>Removed</span><strong id="percentStat">0%</strong></div>
+  </div>
+  <label for="result">Cleaned result</label><textarea id="result" class="result" readonly placeholder="Your cleaned result will appear here..."></textarea>
+  <div class="status" id="cleanStatus" role="status" aria-live="polite"></div>
+  <div class="note">Matching uses the selected comparison rules; the original text is not changed until you choose “Use result”.</div>
+  <div class="actions"><button class="btn" id="useResultBtn" type="button">Use result as input</button><button class="btn subtle" id="showRemovedBtn" type="button">Show removed lines</button></div>
+  <pre class="outputbox hidden" id="removedBox" aria-live="polite"></pre>
+</section>
 
-      const lines = raw.split(/\r?\n/);
-      const seen = new Set();
-      const result = [];
+<section class="panel toolview" id="view-sort">
+  <h2>Sort lines</h2><p class="sub">Sort alphabetically or numerically while preserving the original input until applied.</p>
+  <div class="row"><select id="sortMode"><option value="az">A → Z</option><option value="za">Z → A</option><option value="num">Numerical (low to high)</option><option value="numdesc">Numerical (high to low)</option><option value="length">Shortest first</option><option value="lengthdesc">Longest first</option></select><label class="control"><input id="sortTrim" type="checkbox" checked> Trim each line</label></div>
+  <div class="actions"><button class="btn primary" id="sortBtn" type="button">Sort lines</button><button class="btn" id="sortCopy" type="button">Copy result</button><button class="btn" id="sortUse" type="button">Use result as input</button></div>
+  <textarea id="sortResult" class="result" readonly placeholder="Sorted lines appear here..."></textarea>
+</section>
 
-      for (let line of lines) {
-        if (trimSpaces.checked) {
-          line = line.trim();
-        }
-        if (removeEmpty.checked && line === "") {
-          continue;
-        }
+<section class="panel toolview" id="view-format">
+  <h2>Text formatter</h2><p class="sub">Change letter case or clean whitespace.</p>
+  <div class="row"><select id="formatMode"><option value="upper">UPPERCASE</option><option value="lower">lowercase</option><option value="title">Title Case</option><option value="sentence">Sentence case</option><option value="trim">Trim each line</option><option value="spaces">Collapse repeated spaces</option><option value="number">Add line numbers</option><option value="unnumber">Remove leading line numbers</option></select></div>
+  <div class="actions"><button class="btn primary" id="formatBtn" type="button">Format text</button><button class="btn" id="formatCopy" type="button">Copy result</button><button class="btn" id="formatUse" type="button">Use result as input</button></div>
+  <textarea id="formatResult" class="result" readonly placeholder="Formatted text appears here..."></textarea>
+</section>
 
-        const key = caseSensitive.checked ? line : line.toLowerCase();
-        if (!seen.has(key)) {
-          seen.add(key);
-          result.push(line);
-        }
-      }
+<section class="panel toolview" id="view-extract">
+  <h2>Extract emails & URLs</h2><p class="sub">Find matching addresses or web links in pasted text.</p>
+  <div class="row"><select id="extractMode"><option value="email">Email addresses</option><option value="url">Website URLs</option></select><label class="control"><input type="checkbox" id="extractUnique" checked> Remove duplicates</label></div>
+  <div class="actions"><button class="btn primary" id="extractBtn" type="button">Extract</button><button class="btn" id="extractCopy" type="button">Copy result</button><button class="btn" id="extractUse" type="button">Use result as input</button></div>
+  <textarea id="extractResult" class="result" readonly placeholder="Extracted items appear here..."></textarea>
+  <div class="status" id="extractStatus" role="status"></div>
+</section>
 
-      if (sortOrder.value === "asc") {
-        result.sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" }));
-      } else if (sortOrder.value === "desc") {
-        result.sort((a, b) => b.localeCompare(a, undefined, { numeric: true, sensitivity: "base" }));
-      }
+<section class="panel toolview" id="view-replace">
+  <h2>Find & replace</h2><p class="sub">Replace matching text throughout your input.</p>
+  <div class="two"><div><label for="findText">Find</label><input class="field" id="findText" placeholder="Text to find"></div><div><label for="replaceText">Replace with</label><input class="field" id="replaceText" placeholder="Replacement text"></div></div>
+  <div class="controls"><label class="control"><input id="replaceCase" type="checkbox"> Case-sensitive</label><label class="control"><input id="replaceRegex" type="checkbox"> Regular expression</label></div>
+  <div class="actions"><button class="btn primary" id="replaceBtn" type="button">Replace all</button><button class="btn" id="replaceUse" type="button">Use result as input</button></div>
+  <textarea id="replaceResult" class="result" readonly placeholder="Replacement result appears here..."></textarea><div class="status" id="replaceStatus" role="status"></div>
+</section>
 
-      textBox.value = result.join("\n");
-      origCount.textContent = String(lines.length);
-      keptCount.textContent = String(result.length);
-      removedCount.textContent = String(Math.max(0, lines.length - result.length));
-    }
+<section class="panel toolview" id="view-csv">
+  <h2>CSV cleaner</h2><p class="sub">Import a CSV file above or paste CSV text into the main workspace. Remove duplicate rows and export the cleaned data.</p>
+  <div class="controls"><label class="control"><input id="csvHeader" type="checkbox" checked> First row is header</label><label class="control"><input id="csvIgnoreCase" type="checkbox"> Ignore case</label><label class="control"><input id="csvTrim" type="checkbox" checked> Trim cells</label></div>
+  <div class="actions"><button class="btn primary" id="csvBtn" type="button">Remove duplicate rows</button><button class="btn" id="csvDownload" type="button">Download cleaned CSV</button><button class="btn" id="csvUse" type="button">Use result as input</button></div>
+  <textarea id="csvResult" class="result" readonly placeholder="Cleaned CSV will appear here..."></textarea><div class="status" id="csvStatus" role="status"></div>
+  <div class="note">This lightweight CSV mode supports quoted fields, commas inside quotes and escaped double quotes. It is not a full spreadsheet editor.</div>
+</section>
 
-    document.getElementById("cleanBtn").addEventListener("click", cleanText);
-
-    document.getElementById("copyBtn").addEventListener("click", async () => {
-      const btn = document.getElementById("copyBtn");
-      if (!textBox.value) return;
-      try {
-        await navigator.clipboard.writeText(textBox.value);
-        btn.textContent = "Copied!";
-        setTimeout(() => (btn.textContent = "Copy Result"), 1400);
-      } catch {
-        textBox.select();
-        document.execCommand("copy");
-      }
-    });
-
-    document.getElementById("downloadBtn").addEventListener("click", () => {
-      if (!textBox.value) return;
-      const blob = new Blob([textBox.value], { type: "text/plain;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "cleaned-list.txt";
-      a.click();
-      URL.revokeObjectURL(url);
-    });
-
-    document.getElementById("clearBtn").addEventListener("click", () => {
-      textBox.value = "";
-      origCount.textContent = "0";
-      keptCount.textContent = "0";
-      removedCount.textContent = "0";
-    });
-  </script>
+</main>
+</div>
+<footer class="footer">TEXTFLOW · Free browser-based utilities · Your text stays in this page during processing.</footer>
+</div>
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const editor=$('editor'); let resultText='', removedText='', sortText='', formatText='', extractText='', replaceText='', csvText='';
+let history=[], future=[], lastEditorValue='';
+const countLines = s => s.length ? s.split(/\r\n|\r|\n/).length : 0;
+function updateStats(){
+ const s=editor.value, lines=s? s.split(/\r\n|\r|\n/):[];
+ $('lineCount').textContent=countLines(s).toLocaleString();
+ $('wordCount').textContent=(s.trim()?s.trim().split(/\s+/u).length:0).toLocaleString();
+ $('charCount').textContent=s.length.toLocaleString();
+ $('uniqueCount').textContent=new Set(lines.map(x=>x.trim()).filter(Boolean)).size.toLocaleString();
+}
+function pushHistory(){
+ if(history.length===0 || history[history.length-1]!==editor.value){history.push(editor.value);if(history.length>60)history.shift();}
+ future=[];updateHistoryButtons();
+}
+function updateHistoryButtons(){$('undoBtn').disabled=history.length<2;$('redoBtn').disabled=future.length===0;}
+function setInput(v){pushHistory();editor.value=v;lastEditorValue=v;updateStats();}
+function useText(v){setInput(v);window.scrollTo({top:0,behavior:document.body.classList.contains('reduce-motion')?'auto':'smooth'});}
+function download(name,text,mime='text/plain;charset=utf-8'){
+ const blob=new Blob([text],{type:mime}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+async function copyText(text,statusEl){
+ try{await navigator.clipboard.writeText(text);if(statusEl)statusEl.textContent='Copied to clipboard.';}
+ catch(e){const t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();try{document.execCommand('copy');if(statusEl)statusEl.textContent='Copied to clipboard.';}catch(_){if(statusEl)statusEl.textContent='Copy unavailable. Select and copy the text manually.';}t.remove();}
+}
+function getLines(){return editor.value.split(/\r\n|\r|\n/);}
+function cleanLine(s){
+ let x=s;
+ if($('trim').checked)x=x.trim();
+ if($('collapse').checked)x=x.replace(/\s+/gu,' ');
+ if($('unicode').checked && x.normalize)x=x.normalize('NFC');
+ return x;
+}
+function dedupe(){
+ const original=getLines(),mode=$('dedupeMode').value,caseSensitive=$('caseSensitive').checked;
+ const transformed=original.map((raw,i)=>({raw,clean:cleanLine(raw),i}));
+ const candidates=transformed.filter(x=>!($('empty').checked && x.clean===''));
+ const keyOf=x=>{let k=x.clean;if(!caseSensitive)k=k.toLocaleLowerCase();return k;};
+ let kept=[],removed=[];
+ if(mode==='word'){
+   const words=[];candidates.forEach(x=>x.clean.split(/\s+/u).filter(Boolean).forEach(w=>words.push(w)));
+   const seen=new Set();words.forEach(w=>{const k=caseSensitive?w:w.toLocaleLowerCase();if(seen.has(k))removed.push(w);else{seen.add(k);kept.push(w);}});
+ }else if($('keepLast').checked){
+   const seen=new Set();for(let i=candidates.length-1;i>=0;i--){const x=candidates[i],k=keyOf(x);if(seen.has(k))removed.unshift(x.raw);else{seen.add(k);kept.unshift(x.clean);}}
+ }else{
+   const seen=new Set();candidates.forEach(x=>{const k=keyOf(x);if(seen.has(k))removed.push(x.raw);else{seen.add(k);kept.push(x.clean);}});
+ }
+ if($('empty').checked) removed.push(...original.filter(x=>cleanLine(x)===''));
+ resultText=kept.join('\n');removedText=removed.join('\n');
+ $('result').value=resultText;$('originalStat').textContent=original.length.toLocaleString();$('keptStat').textContent=kept.length.toLocaleString();
+ const removedCount=Math.max(0,original.length-kept.length);$('removedStat').textContent=removedCount.toLocaleString();
+ $('percentStat').textContent=(original.length?Math.round(removedCount/original.length*100):0)+'%';
+ $('cleanStatus').textContent=`Finished. Kept ${kept.length.toLocaleString()} entries.`;
+ $('removedBox').classList.add('hidden');$('showRemovedBtn').textContent='Show removed lines';
+}
+$('cleanBtn').addEventListener('click',dedupe);
+$('copyBtn').addEventListener('click',()=>copyText(resultText,$('cleanStatus')));
+$('downloadBtn').addEventListener('click',()=>download('textflow-cleaned.txt',resultText));
+$('useResultBtn').addEventListener('click',()=>useText(resultText));
+$('showRemovedBtn').addEventListener('click',()=>{$('removedBox').classList.toggle('hidden');$('removedBox').textContent=removedText||'No removed lines.';$('showRemovedBtn').textContent=$('removedBox').classList.contains('hidden')?'Show removed lines':'Hide removed lines';});
+$('sortBtn').addEventListener('click',()=>{
+ let a=getLines().map(x=>$('sortTrim').checked?x.trim():x),m=$('sortMode').value;
+ const coll=new Intl.Collator(undefined,{numeric:true,sensitivity:'base'});
+ if(m==='az')a.sort(coll.compare);if(m==='za')a.sort((x,y)=>coll.compare(y,x));
+ if(m==='num')a.sort((x,y)=>Number(x)-Number(y));if(m==='numdesc')a.sort((x,y)=>Number(y)-Number(x));
+ if(m==='length')a.sort((x,y)=>x.length-y.length);if(m==='lengthdesc')a.sort((x,y)=>y.length-x.length);
+ sortText=a.join('\n');$('sortResult').value=sortText;
+});
+$('sortCopy').addEventListener('click',()=>copyText(sortText));$('sortUse').addEventListener('click',()=>useText(sortText));
+$('formatBtn').addEventListener('click',()=>{
+ const m=$('formatMode').value,lines=getLines();let s=editor.value;
+ if(m==='upper')s=s.toLocaleUpperCase();if(m==='lower')s=s.toLocaleLowerCase();
+ if(m==='title')s=s.toLocaleLowerCase().replace(/(^|[\s\-])([\p{L}\p{N}])/gu,(_,a,b)=>a+b.toLocaleUpperCase());
+ if(m==='sentence')s=s.toLocaleLowerCase().replace(/(^\s*[a-z]|\.\s+[a-z]|\!\s+[a-z]|\?\s+[a-z])/g,x=>x.toLocaleUpperCase());
+ if(m==='trim')s=lines.map(x=>x.trim()).join('\n');if(m==='spaces')s=lines.map(x=>x.replace(/[ \t]+/g,' ').trim()).join('\n');
+ if(m==='number')s=lines.map((x,i)=>(i+1)+'. '+x).join('\n');if(m==='unnumber')s=lines.map(x=>x.replace(/^\s*\d+[.)]\s*/,'' )).join('\n');
+ formatText=s;$('formatResult').value=s;
+});
+$('formatCopy').addEventListener('click',()=>copyText(formatText));$('formatUse').addEventListener('click',()=>useText(formatText));
+$('extractBtn').addEventListener('click',()=>{
+ const mode=$('extractMode').value,regex=mode==='email'?/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi:/\b(?:https?:\/\/|www\.)[^\s<>"']+/gi;
+ let found=editor.value.match(regex)||[];if($('extractUnique').checked)found=[...new Set(found.map(x=>mode==='email'?x.toLowerCase():x))];
+ extractText=found.join('\n');$('extractResult').value=extractText;$('extractStatus').textContent=`Found ${found.length} ${mode==='email'?'email address(es)':'URL(s)'}.`;
+});
+$('extractCopy').addEventListener('click',()=>copyText(extractText,$('extractStatus')));$('extractUse').addEventListener('click',()=>useText(extractText));
+$('replaceBtn').addEventListener('click',()=>{
+ const find=$('findText').value,repl=$('replaceText').value;if(!find){$('replaceStatus').textContent='Enter text to find.';return;}
+ try{let re;if($('replaceRegex').checked)re=new RegExp(find,$('replaceCase').checked?'g':'gi');else re=new RegExp(find.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),$('replaceCase').checked?'g':'gi');
+ let matches=editor.value.match(re);replaceText=editor.value.replace(re,repl);$('replaceResult').value=replaceText;$('replaceStatus').textContent=`Replaced ${matches?matches.length:0} match(es).`;}
+ catch(e){$('replaceStatus').textContent='Invalid regular expression: '+e.message;}
+});
+$('replaceUse').addEventListener('click',()=>useText(replaceText));
+function parseCSV(text){
+ const rows=[];let row=[],cell='',quoted=false;
+ for(let i=0;i<text.length;i++){const c=text[i];if(quoted){if(c==='"'&&text[i+1]==='"'){cell+='"';i++;}else if(c==='"')quoted=false;else cell+=c;}
+ else{if(c==='"'&&cell==='')quoted=true;else if(c===','){row.push(cell);cell='';}else if(c==='\n'){row.push(cell.replace(/\r$/,''));rows.push(row);row=[];cell='';}else cell+=c;}}
+ row.push(cell.replace(/\r$/,''));if(row.length>1||row[0]!=='')rows.push(row);return rows;
+}
+function csvEscape(v){v=String(v??'');return /[",\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
+$('csvBtn').addEventListener('click',()=>{
+ let rows=parseCSV(editor.value);if(!rows.length){$('csvStatus').textContent='No CSV data found.';return;}
+ const header=$('csvHeader').checked?rows.shift():null,seen=new Set(),out=[];
+ rows.forEach(r=>{let cells=r.map(c=>$('csvTrim').checked?c.trim():c),key=cells.join('\u001f');if(!$('csvIgnoreCase').checked)key=cells.join('\u001f');else key=key.toLocaleLowerCase();if(!seen.has(key)){seen.add(key);out.push(cells);}});
+ if(header)out.unshift(header);
+ csvText=out.map(r=>r.map(csvEscape).join(',')).join('\r\n');$('csvResult').value=csvText;$('csvStatus').textContent=`Kept ${out.length-(header?1:0)} unique data row(s).`;
+});
+$('csvDownload').addEventListener('click',()=>download('textflow-cleaned.csv',csvText,'text/csv;charset=utf-8'));
+$('csvUse').addEventListener('click',()=>useText(csvText));
+$('fileInput').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const t=await f.text();useText(t);$('fileName').textContent=f.name;}catch(err){$('fileName').textContent='Could not read file.';}});
+$('clearBtn').addEventListener('click',()=>{setInput('');$('result').value='';$('cleanStatus').textContent='Workspace cleared.';});
+$('selectAllBtn').addEventListener('click',()=>{editor.focus();editor.select();});
+editor.addEventListener('input',()=>{updateStats();lastEditorValue=editor.value;});
+$('undoBtn').addEventListener('click',()=>{if(history.length>1){future.push(history.pop());editor.value=history[history.length-1];updateStats();updateHistoryButtons();}});
+$('redoBtn').addEventListener('click',()=>{if(future.length){const v=future.pop();history.push(v);editor.value=v;updateStats();updateHistoryButtons();}});
+document.querySelectorAll('#toolnav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#toolnav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.toolview').forEach(x=>x.classList.toggle('active',x.id==='view-'+b.dataset.tool));}));
+$('themeBtn').addEventListener('click',()=>{document.body.classList.toggle('light');$('themeBtn').setAttribute('aria-pressed',document.body.classList.contains('light'));});
+$('fontBtn').addEventListener('click',()=>{document.body.classList.toggle('large-text');$('fontBtn').setAttribute('aria-pressed',document.body.classList.contains('large-text'));});
+$('motionBtn').addEventListener('click',()=>{document.body.classList.toggle('reduce-motion');$('motionBtn').setAttribute('aria-pressed',document.body.classList.contains('reduce-motion'));});
+pushHistory();updateStats();
+})();
+</script>
 </body>
 </html>
